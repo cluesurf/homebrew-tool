@@ -5,17 +5,17 @@ cask "term" do
 
   # `pnpm sync:term` rewrites `version` and the digests below from the
   # release on GHCR. Nothing else here changes between releases.
-  version "3.0.0"
+  version "3.0.2"
 
   # One release layer per platform, published by `pnpm term:release`
   # to ghcr.io/cluesurf/term/code. A layer's OCI digest IS the sha256 of
   # the tarball, so the same value is both the download address and the
   # checksum Homebrew verifies. Generated: keep the keys as they are.
   digests = {
-    "darwin-arm64" => "ea4b170176878f5261242804f5a88390c569ce47ce33e334af167716f9a228e5",
-    "darwin-x64"   => "b65772aaa09b4589ae1bdbfd63de55a8ab31f446931c26e7a4ba040948adacdd",
-    "linux-arm64"  => "ec21cf9953f97e047dd7367e613a4f93752bd2d8d12909e6eabf58d7134c5711",
-    "linux-x64"    => "7e9db01e2aa08c2805bdab9c4e3c0207df5b4c8fbcba73428a967d67a223fbb5",
+    "darwin-arm64" => "876409fb396553b1a0213fe7886c528bf63d245f198cdbc6313df9a79e1af4f5",
+    "darwin-x64"   => "f2e8dddf685efc342c74f81069f3db268e67b2b9be844bf9080456afd1e2b479",
+    "linux-arm64"  => "fbedd37930500097040ea489407851fe94fd43baff8ef30ea8151c87c3f23efe",
+    "linux-x64"    => "1ebfa426a7cc1eafeac564b79cfb7f42ca22ad8cee289b613500ce86608c468e",
   }
 
   arch arm: "arm64", intel: "x64"
@@ -39,6 +39,16 @@ cask "term" do
   # The native binary resolves its own symlink back into the Caskroom to
   # find the stdlib and shipped packages unpacked beside it.
   binary "term/bin/term"
+
+  # Warm macOS syspolicyd and OS page cache during install so the user's
+  # first `term` call is instant (~5ms) instead of hitting the 1-2s first-exec scan.
+  postflight do
+    system_command "#{staged_path}/term/bin/term",
+                   args:         ["-v"],
+                   must_succeed: false,
+                   print_stdout: false,
+                   print_stderr: false
+  end
 
   caveats <<~EOS
     Homebrew updates this copy:
