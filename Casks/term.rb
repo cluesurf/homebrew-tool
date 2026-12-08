@@ -5,17 +5,17 @@ cask "term" do
 
   # `pnpm sync:term` rewrites `version` and the digests below from the
   # release on GHCR. Nothing else here changes between releases.
-  version "2.10.2"
+  version "3.0.0"
 
   # One release layer per platform, published by `pnpm term:release`
   # to ghcr.io/cluesurf/term/code. A layer's OCI digest IS the sha256 of
   # the tarball, so the same value is both the download address and the
   # checksum Homebrew verifies. Generated: keep the keys as they are.
   digests = {
-    "darwin-arm64" => "0325590353ab446cf9ca29633d2ef729caeac21482f4a3025284a1ca5ed28e79",
-    "darwin-x64"   => "27a33da278da30975b5d1aa9ab742c51d8cc96717c1a482fb74109cb51aacc53",
-    "linux-arm64"  => "e9116bca46a50fa94bf33b7f487d887eef8ec62896c10d0f2c678da2169fd590",
-    "linux-x64"    => "1389dba5ea86367dbf7e83bb515e7e34c738fdf30f4c4b60f81cb8cc085830b0",
+    "darwin-arm64" => "ea4b170176878f5261242804f5a88390c569ce47ce33e334af167716f9a228e5",
+    "darwin-x64"   => "b65772aaa09b4589ae1bdbfd63de55a8ab31f446931c26e7a4ba040948adacdd",
+    "linux-arm64"  => "ec21cf9953f97e047dd7367e613a4f93752bd2d8d12909e6eabf58d7134c5711",
+    "linux-x64"    => "7e9db01e2aa08c2805bdab9c4e3c0207df5b4c8fbcba73428a967d67a223fbb5",
   }
 
   arch arm: "arm64", intel: "x64"
@@ -36,12 +36,8 @@ cask "term" do
     skip "Released through GHCR; `pnpm sync:term` in this tap keeps the version current"
   end
 
-  # The payload is the Node build of term until the native binary ships
-  # (note/term/self-host/09-distribution.md in the Term repository).
-  depends_on formula: "node"
-
-  # The launcher follows its own link back into the Caskroom, so it
-  # finds the stdlib and node_modules unpacked beside it.
+  # The native binary resolves its own symlink back into the Caskroom to
+  # find the stdlib and shipped packages unpacked beside it.
   binary "term/bin/term"
 
   caveats <<~EOS
