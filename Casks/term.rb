@@ -5,17 +5,17 @@ cask "term" do
 
   # `pnpm sync:term` rewrites `version` and the digests below from the
   # release on GHCR. Nothing else here changes between releases.
-  version "3.0.4"
+  version "3.5.0"
 
   # One release layer per platform, published by `pnpm term:release`
   # to ghcr.io/cluesurf/term/code. A layer's OCI digest IS the sha256 of
   # the tarball, so the same value is both the download address and the
   # checksum Homebrew verifies. Generated: keep the keys as they are.
   digests = {
-    "darwin-arm64" => "8cc7d2c9bc24a2d8f321e782a49f2000fe85ec1a5c37b52bd0c7c92b08d81797",
-    "darwin-x64"   => "9762b45bb1974decb888c5ddc6847322731f89167f927a98389b82959c9c45fd",
-    "linux-arm64"  => "a420b21431ef76411cf4f98d8da7f8030d9026435264978ac47a3932c3679c05",
-    "linux-x64"    => "473c28654170a423645d9e7f1850dd0ff665ad317935dc5c2d10d9b43f04c61d",
+    "darwin-arm64" => "563e549466c48ad49cb7dc4137ec6da0e2656c3c22ee852ad36c79a2eae422b9",
+    "darwin-x64"   => "a47e362153ed17b294741395bfc5d08599b26a463b23b54e32a9024946098f1e",
+    "linux-arm64"  => "a229e8fbc71f8e92b9554ff37edbc4353b0e82dcbdf785982f27886eae48c1e5",
+    "linux-x64"    => "0378b332dec8b0f4585a0c241d208ea18f8f54ed785deb23ec26b3fd956a5a86",
   }
 
   arch arm: "arm64", intel: "x64"
