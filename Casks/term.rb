@@ -5,17 +5,17 @@ cask "term" do
 
   # `pnpm sync:term` rewrites `version` and the digests below from the
   # release on GHCR. Nothing else here changes between releases.
-  version "3.6.0"
+  version "0.4.0"
 
   # One release layer per platform, published by `pnpm term:release`
   # to ghcr.io/cluesurf/term/code. A layer's OCI digest IS the sha256 of
   # the tarball, so the same value is both the download address and the
   # checksum Homebrew verifies. Generated: keep the keys as they are.
   digests = {
-    "darwin-arm64" => "64b72a64398536462602b619909a840b1c1fbde4d211bead8a016cf08c9bfce8",
-    "darwin-x64"   => "4f60cf1e07489595b800cef5b685ae8c9d1bd75e3578140fe44a7189fde62fbe",
-    "linux-arm64"  => "ebba71dada134fbc745cc64e46faec22bb66f7b4d5b3bb79ca8559372ea7cfa9",
-    "linux-x64"    => "bf534d3532845b872054c25514bffa88507146db34ca0af7e96bab48e32c3892",
+    "darwin-arm64" => "d3b27d155524f560b96e4fb1511915178d512805cc27972c6478d1864e714829",
+    "darwin-x64"   => "f3f3b628efc643c476bcfbd8849a69eda5bf92a01b3e90067ed1971449cae2f4",
+    "linux-arm64"  => "7fc9b0a273e9158372c065e0cdbb0493c9a170d9f44b763f8ab362aac2d6da34",
+    "linux-x64"    => "4f5b58cc943362e8c2798db63698996bc912376ae316d798f511257ade0c11b8",
   }
 
   arch arm: "arm64", intel: "x64"
@@ -38,12 +38,12 @@ cask "term" do
 
   # The native binary resolves its own symlink back into the Caskroom to
   # find the stdlib and shipped packages unpacked beside it.
-  binary "term/bin/term"
+  binary "term/call/term"
 
   # Warm macOS syspolicyd and OS page cache during install so the user's
   # first `term` call is instant (~5ms) instead of hitting the 1-2s first-exec scan.
   postflight do
-    system_command "#{staged_path}/term/bin/term",
+    system_command "#{staged_path}/term/call/term",
                    args:         ["-v"],
                    must_succeed: false,
                    print_stdout: false,
@@ -54,7 +54,7 @@ cask "term" do
     Homebrew updates this copy:
       brew upgrade cluesurf/tool/term
 
-    `term self update` is for installs made with
+    `term update` is for installs made with
       curl -fsSL https://term.surf/load | sh
   EOS
 end
