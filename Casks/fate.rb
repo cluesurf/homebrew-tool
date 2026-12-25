@@ -12,8 +12,8 @@ cask "fate" do
   # the tarball, so the same value is both the download address and the
   # checksum Homebrew verifies. Generated: keep the keys as they are.
   digests = {
-    "darwin-arm64" => "e1069528c72d6bf4d347bd05eac1884cb0235c30fc2551fc3e822f7e5a7bc6fc",
-    "darwin-x64"   => "8707965c9bc141a7403c224f4050afb26d952c260c86b9be6cbdb4f436531179",
+    "darwin-arm64" => "875b6cd69056606a82fdee6cd29bba8db33f93923d6b24bc37fd2154e9daece2",
+    "darwin-x64"   => "d94e1cbc4e28ae67f6fc6bd7ec5b168034abecca6b7cc2d6c8638ac3bd0887fb",
     "linux-arm64"  => "6e10c4a8aca09fcbee8b867725e59c9542e351a5b470796b3c2f0ac84df335d5",
     "linux-x64"    => "260f7e9022d3e22595f2a3744017fdb6d85f6a9508e4dadd98ea24c70d0c2036",
   }
