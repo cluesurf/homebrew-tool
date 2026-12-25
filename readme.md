@@ -27,7 +27,7 @@ brew tap cluesurf/tool
 | ------------------------------- | ---------------------------------------------------------------- | ---------------------------------------- |
 | [`task`](./Tool/task/readme.md) | Native tool catalog for `@cluesurf/task` (~100 formulas + casks) | `brew install --cask cluesurf/tool/task` |
 | [`rock`](./Tool/rock/readme.md) | Rock.app — headless, hackable terminal workspace                 | `brew install --cask cluesurf/tool/rock` |
-| [`term`](./Tool/term/readme.md) | The Term language: compiler, package manager and toolchain       | `brew install cluesurf/tool/term`        |
+| [`fate`](./Tool/fate/readme.md) | The Fate language: compiler, package manager and toolchain       | `brew install cluesurf/tool/fate`        |
 
 See each cask's readme for install + usage details.
 

@@ -114,6 +114,18 @@ function rewrite(text: string, version: string, digests: Record<string, string>)
     out = out.replace(new RegExp(`("${name}"\\s*=>\\s*)"[0-9a-f]{64}"`), (_match, lead: string) => `${lead}"${hex}"`)
   }
 
+  const [major = 0, minor = 0] = version.split('.').map(Number)
+  const launcher =
+    (major === 0 && minor >= 4) || major > 3 || (major === 3 && minor >= 8)
+      ? 'term/call/term'
+      : 'term/bin/term'
+  out = out
+    .replace(/^(\s*binary\s+)"term\/(?:bin|call)\/term"$/m, (_match, lead: string) => `${lead}"${launcher}"`)
+    .replace(
+      /^(\s*system_command\s+"#\{staged_path\}\/)term\/(?:bin|call)\/term",$/m,
+      (_match, lead: string) => `${lead}${launcher}",`,
+    )
+
   return out
 }
 
