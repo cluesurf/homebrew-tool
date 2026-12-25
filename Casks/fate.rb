@@ -26,11 +26,10 @@ cask "fate" do
          arm64_linux:  digests["linux-arm64"],
          x86_64_linux: digests["linux-x64"]
 
-  # Straight from the registry. GHCR serves a public package to this
-  # fixed anonymous token, which is what Homebrew sends for its own
-  # bottles on GHCR.
-  url "https://ghcr.io/v2/cluesurf/fate/code/blobs/sha256:#{digests["#{os}-#{arch}"]}",
-      header: "Authorization: Bearer QQ=="
+  # Download from GitHub Releases so Homebrew never forwards an OCI
+  # Authorization header across GHCR's redirect to Azure Blob Storage
+  # (which rejects Authorization headers with HTTP 403).
+  url "https://github.com/cluesurf/fate/releases/download/v#{version}/fate-#{os}-#{arch}.tar.gz"
 
   livecheck do
     skip "Released through GHCR; `pnpm sync:fate` in this tap keeps the version current"
