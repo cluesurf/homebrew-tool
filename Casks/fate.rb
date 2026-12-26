@@ -5,17 +5,17 @@ cask "fate" do
 
   # `pnpm sync:fate` rewrites `version` and the digests below from the
   # release on GHCR. Nothing else here changes between releases.
-  version "0.4.0"
+  version "0.4.2"
 
   # One release layer per platform, published by `pnpm fate:release`
   # to ghcr.io/cluesurf/fate/code. A layer's OCI digest IS the sha256 of
   # the tarball, so the same value is both the download address and the
   # checksum Homebrew verifies. Generated: keep the keys as they are.
   digests = {
-    "darwin-arm64" => "875b6cd69056606a82fdee6cd29bba8db33f93923d6b24bc37fd2154e9daece2",
-    "darwin-x64"   => "d94e1cbc4e28ae67f6fc6bd7ec5b168034abecca6b7cc2d6c8638ac3bd0887fb",
-    "linux-arm64"  => "6e10c4a8aca09fcbee8b867725e59c9542e351a5b470796b3c2f0ac84df335d5",
-    "linux-x64"    => "260f7e9022d3e22595f2a3744017fdb6d85f6a9508e4dadd98ea24c70d0c2036",
+    "darwin-arm64" => "a5c4b61878e266dd769540a6bbeb1a854047ce758e02950257907422c1077502",
+    "darwin-x64"   => "231def456e847594b832f3dca8e8f05ceea63aee6fcb4aca5d3c16b23c66a3d1",
+    "linux-arm64"  => "4d5f1a21aeafa8b2bf928617e85e874915bd7c21ea1f8c0c4ddde15df3d36361",
+    "linux-x64"    => "4d6050b8ae8394f3ab58f671262233f1a3b7a7b3692dab99e3d43bb3d5ad5037",
   }
 
   arch arm: "arm64", intel: "x64"
